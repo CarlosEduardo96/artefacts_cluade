@@ -92,3 +92,34 @@ Página que lee un Excel (`.xlsx`) o CSV con los registros GPS de un camión y m
 - `recorrido-camion/ejemplos/ruta.xlsx` y `ruta.csv`: datos inventados para probar un viaje de Ciudad de México a Querétaro con tres paradas. El `.xlsx` trae dos camiones y una columna de eventos (con una parada brusca); el `.csv` trae un solo camión, separado por «;» y con decimales con coma.
 
 A diferencia de los anteriores, esta página se abre directamente en el navegador.
+
+## Registro de la posada: lista de invitados y gastos
+
+Página para organizar una posada: cada invitado se registra con su nombre, se lleva la asistencia y los gastos se reparten entre quienes asistieron.
+
+- **Página en línea:** https://claude.ai/artifact/CPye7oLQ1pDWeUzpJTiDd3
+- **Archivos:** [`registro-posada/`](registro-posada/)
+
+### Pestañas
+
+| Pestaña | Qué muestra |
+|---|---|
+| Registro | Formulario para apuntarse solo con el nombre, y el menú (pizza y pastor). Sin cuenta de Claude, manda el nombre a quien organiza por WhatsApp. |
+| Lista de invitados | Cada invitado con su total a pagar, a quién le debe y por qué gasto. Arriba, el resumen de gastos y lo que le toca a cada uno. |
+| Gastos realizados | Los gastos (sin tickets ni referencias), el total y cuánto le toca a cada persona. |
+| Gastos (solo quien organiza) | Alta de gastos con cantidad, precio, quién pagó, referencia y foto del ticket; reparto «quién le debe a quién», botón «Enviar a pagar» y reporte en PDF. |
+
+### Permisos
+
+| Quién | Qué puede hacer |
+|---|---|
+| Quien organiza (dueño) | Todo: editar datos de la posada, registrar, editar y cancelar invitados, gastos, cobro, correos y reporte. |
+| Editores | Marcar asistencia y anotar abonos. Ven en rojo a quien no ha pagado y cuánto le falta. |
+| Invitados (lectores) | Ver la lista, los gastos y lo que le toca a cada quien. |
+
+- La asistencia, una vez marcada, ya no se puede quitar con la casilla.
+- El reporte PDF trae la lista de invitados con lo que paga cada uno (en rojo los pendientes), los gastos, el total, lo que le toca a cada persona, «quién le debe a quién» y las fotos de los tickets.
+
+### Archivos
+
+- `registro-posada/index.html`: la página completa. Guarda los datos en la base de datos del artefacto de Claude, así que solo funciona dentro de claude.ai; abierta directamente en el navegador muestra el diseño pero no la lista. Los datos (invitados, correos, gastos y abonos) no están en el repositorio.
