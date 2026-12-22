@@ -92,3 +92,28 @@ Página que lee un Excel (`.xlsx`) o CSV con los registros GPS de un camión y m
 - `recorrido-camion/ejemplos/ruta.xlsx` y `ruta.csv`: datos inventados para probar un viaje de Ciudad de México a Querétaro con tres paradas. El `.xlsx` trae dos camiones y una columna de eventos (con una parada brusca); el `.csv` trae un solo camión, separado por «;» y con decimales con coma.
 
 A diferencia de los anteriores, esta página se abre directamente en el navegador.
+
+## Registro de la posada
+
+Página para organizar una posada navideña: los invitados se apuntan con su nombre, el organizador lleva la lista y la asistencia, y reparte los gastos entre todos.
+
+- **Página en línea:** https://claude.ai/artifact/CPye7oLQ1pDWeUzpJTiDd3
+- **Archivos:** [`posada/`](posada/)
+
+### Cómo funciona
+
+| Pestaña | Quién la ve | Qué hace |
+|---|---|---|
+| Registro | Todos | El invitado escribe su nombre y lo manda al organizador por WhatsApp; el organizador lo registra. Muestra el menú (pizza y pastor). |
+| Lista de invitados | Todos | Nombres, total a pagar de cada uno (o «-» si aún no se envía) y botón «Cancelar», que avisa al organizador por WhatsApp. El organizador marca quién ya llegó, edita y cancela. |
+| Gastos realizados | Todos | Los gastos de la fiesta, para que los invitados vean en qué se usó el dinero. |
+| Gastos | Solo el organizador | Nombre del gasto, cantidad, precio por unidad, quién pagó, referencia bancaria y foto del ticket. Suma el total y lo divide entre los invitados con «Enviar a pagar». |
+
+- Arriba se ven los registrados, los que ya llegaron y los que faltan, el año con gorro navideño y la fecha, hora y lugar en formato de 12 horas.
+- Solo el dueño del artefacto puede guardar: los datos, el teléfono del organizador y los gastos privados quedan protegidos por las reglas de la base de datos de Claude.
+
+### Archivos
+
+- `posada/index.html`: la página completa. En esta copia el número de WhatsApp del organizador está reemplazado por `52XXXXXXXXXX`; para usarla, cambia ese texto por tu número con clave de país.
+
+La página guarda la lista en la base de datos del artefacto de Claude, así que funciona completa dentro de claude.ai. Abierta directamente en el navegador solo muestra el diseño y el formulario, sin lista ni datos.
